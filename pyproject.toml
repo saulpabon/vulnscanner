@@ -1,0 +1,19 @@
+[project]
+name = "vuln-scanner"
+version = "0.1.0"
+description = "CLI Static Code Vulnerability Scanner"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.1.0",      # Para construir la CLI profesional
+    "bandit>=1.7.0",     # Motor SAST para Python
+    "safety>=2.3.0",     # Escáner de dependencias
+    "jinja2>=3.1.0",     # Para generar reportes HTML bonitos
+]
+
+[project.scripts]
+vuln-scanner = "scanner.cli:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
