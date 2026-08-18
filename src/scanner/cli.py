@@ -1,7 +1,8 @@
 import click
 import json
 from pathlib import Path
-from .core import run_bandit_scan
+from .core import run_custom_scan
+import os
 
 @click.group()
 def main():
@@ -16,7 +17,7 @@ def scan(path, output):
     click.echo(f"📂 Escaneando: {path}")
     
     # Llamada al motor principal
-    result = run_bandit_scan(path)
+    result = run_custom_scan(path)
     
     # Guardar resultado
     with open(output, 'w') as f:

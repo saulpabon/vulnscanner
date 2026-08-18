@@ -1,0 +1,20 @@
+{
+  "rules": [
+    {
+      "id": "SEC-001",
+      "name": "Hardcoded Password",
+      "description": "Se detectó una variable de contraseña con un valor estático.",
+      "extensions": [".py"],
+      "regex": "(?i)(password|passwd|pwd|secret)\\s*=\\s*['\"][^'\"]+['\"]",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "SEC-002",
+      "name": "OS command execution",
+      "description": "El uso de os.system es peligroso y puede causar inyección de comandos.",
+      "extensions": [".py"],
+      "regex": "os\\.system\\(",
+      "severity": "HIGH"
+    }
+  ]
+}
